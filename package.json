@@ -1,0 +1,9 @@
+{
+  "name": "real-estate-management-monorepo-ts",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": ["backend", "frontend"],
+  "scripts": {
+    "dev": "npm -w backend run dev & npm -w frontend run dev"
+  }
+}
