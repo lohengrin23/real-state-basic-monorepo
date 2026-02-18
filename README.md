@@ -36,6 +36,12 @@ Credenciales seed:
 - email: `demo@demo.com`
 - password: `Demo1234!`
 
+## Monorepo (un solo comando)
+```bash
+npm install
+npm run dev
+```
+
 ## Frontend
 ```bash
 cd frontend
