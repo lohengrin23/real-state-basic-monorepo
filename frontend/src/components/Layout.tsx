@@ -8,7 +8,7 @@ export function Layout({ title, children }: { title: string; children: React.Rea
       <header className="border-b bg-white">
         <div className="mx-auto max-w-6xl px-4 py-4 flex items-center justify-between">
           <div>
-            <div className="text-lg font-semibold">Real Estate Management</div>
+            <div className="text-lg font-semibold">Gestion de Inmuebles</div>
             <div className="text-sm text-slate-500">{title}</div>
           </div>
           <div className="flex items-center gap-3">

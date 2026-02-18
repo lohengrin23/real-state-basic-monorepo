@@ -115,7 +115,7 @@ export function HousesPanel() {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
       <Card>
-        <div className="text-sm font-semibold">AddInmueble</div>
+        <div className="text-sm font-semibold">Agregar inmueble</div>
         <p className="mt-1 text-xs text-slate-600">Registrar nueva venta de inmueble.</p>
 
         {createError ? (
@@ -131,7 +131,7 @@ export function HousesPanel() {
             <option value="disponible">Disponible</option>
             <option value="vendido">Vendido</option>
           </Select>
-          <Select label="Vendedor (sellerId)" value={sellerId} onChange={(e) => setSellerId(e.target.value)}>
+          <Select label="Vendedor (ID)" value={sellerId} onChange={(e) => setSellerId(e.target.value)}>
             {users.map((u) => (
               <option key={u.id} value={u.id}>
                 {u.name} ({u.email})
@@ -150,7 +150,7 @@ export function HousesPanel() {
           <div className="flex flex-col gap-3">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <div className="text-sm font-semibold">InmuebleList</div>
+                <div className="text-sm font-semibold">Lista de inmuebles</div>
                 <div className="text-xs text-slate-600">
                   Total: {totals.total} · Disponibles: {totals.available} · Vendidos: {totals.sold}
                 </div>
@@ -208,7 +208,7 @@ export function HousesPanel() {
           <Card>
             <div className="flex items-center justify-between">
               <div>
-                <div className="text-sm font-semibold">EditInmueble</div>
+                <div className="text-sm font-semibold">Editar inmueble</div>
                 <div className="text-xs text-slate-600">Editando ID #{editing.id}</div>
               </div>
               <button onClick={cancelEdit} className="rounded-lg border px-3 py-2 text-sm hover:bg-slate-50">
@@ -229,7 +229,7 @@ export function HousesPanel() {
                 <option value="disponible">Disponible</option>
                 <option value="vendido">Vendido</option>
               </Select>
-              <Select label="Vendedor (sellerId)" value={editSellerId} onChange={(e) => setEditSellerId(e.target.value)}>
+              <Select label="Vendedor (ID)" value={editSellerId} onChange={(e) => setEditSellerId(e.target.value)}>
                 {users.map((u) => (
                   <option key={u.id} value={u.id}>
                     {u.name} ({u.email})

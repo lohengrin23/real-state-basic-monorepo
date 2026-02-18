@@ -15,7 +15,7 @@ export function DashboardPage() {
   );
 
   return (
-    <Layout title="Dashboard">
+    <Layout title="Panel">
       <div className="flex items-center justify-between mb-4">
         <div className="flex gap-2">
           {tabs.map((t) => (

@@ -6,7 +6,7 @@ export function requireAuth(req: Request, res: Response, next: NextFunction) {
   const [type, token] = header.split(" ");
 
   if (type !== "Bearer" || !token) {
-    return res.status(401).json({ message: "Missing or invalid Authorization header" });
+    return res.status(401).json({ message: "Falta o es invalido el encabezado de autorizacion" });
   }
 
   try {
@@ -14,6 +14,6 @@ export function requireAuth(req: Request, res: Response, next: NextFunction) {
     req.user = payload;
     return next();
   } catch {
-    return res.status(401).json({ message: "Invalid or expired token" });
+    return res.status(401).json({ message: "Token invalido o expirado" });
   }
 }

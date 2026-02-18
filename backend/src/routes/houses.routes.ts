@@ -5,6 +5,11 @@ import { House, User } from "../models";
 import { requireFields } from "../utils/validation";
 
 const router = Router();
+const fieldLabels: Record<string, string> = {
+  address: "direccion",
+  price: "precio",
+  sellerId: "vendedorId"
+};
 
 type CreateHouseBody = {
   address?: string;
@@ -18,13 +23,16 @@ router.post("/", requireAuth, async (req, res, next) => {
     const body = req.body as CreateHouseBody;
 
     const missing = requireFields(body ?? {}, ["address", "price", "sellerId"]);
-    if (missing.length) return res.status(400).json({ message: `Missing fields: ${missing.join(", ")}` });
+    if (missing.length) {
+      const labels = missing.map((f) => fieldLabels[f] ?? f);
+      return res.status(400).json({ message: `Faltan campos: ${labels.join(", ")}` });
+    }
 
     const seller = await User.findByPk(Number(body.sellerId));
-    if (!seller) return res.status(400).json({ message: "sellerId must reference an existing user" });
+    if (!seller) return res.status(400).json({ message: "El vendedor debe existir" });
 
     const numericPrice = Number(body.price);
-    if (!Number.isFinite(numericPrice) || numericPrice <= 0) return res.status(400).json({ message: "price must be a positive number" });
+    if (!Number.isFinite(numericPrice) || numericPrice <= 0) return res.status(400).json({ message: "El precio debe ser un numero positivo" });
 
     const created = await House.create({
       address: String(body.address).trim(),
@@ -77,7 +85,7 @@ router.get("/:id", requireAuth, async (req, res, next) => {
   try {
     const id = Number(req.params.id);
     const house = await House.findByPk(id, { include: [{ model: User, as: "seller", attributes: ["id", "name", "email"] }] });
-    if (!house) return res.status(404).json({ message: "House not found" });
+    if (!house) return res.status(404).json({ message: "Inmueble no encontrado" });
     res.json(house);
   } catch (err) {
     next(err);
@@ -88,7 +96,7 @@ router.put("/:id", requireAuth, async (req, res, next) => {
   try {
     const id = Number(req.params.id);
     const house = await House.findByPk(id);
-    if (!house) return res.status(404).json({ message: "House not found" });
+    if (!house) return res.status(404).json({ message: "Inmueble no encontrado" });
 
     const { address, price, status, sellerId } = req.body as Partial<CreateHouseBody>;
 
@@ -96,18 +104,18 @@ router.put("/:id", requireAuth, async (req, res, next) => {
 
     if (price !== undefined) {
       const numericPrice = Number(price);
-      if (!Number.isFinite(numericPrice) || numericPrice <= 0) return res.status(400).json({ message: "price must be a positive number" });
+      if (!Number.isFinite(numericPrice) || numericPrice <= 0) return res.status(400).json({ message: "El precio debe ser un numero positivo" });
       (house as any).price = numericPrice;
     }
 
     if (status !== undefined) {
-      if (status !== "vendido" && status !== "disponible") return res.status(400).json({ message: "status must be 'vendido' or 'disponible'" });
+      if (status !== "vendido" && status !== "disponible") return res.status(400).json({ message: "El estado debe ser 'vendido' o 'disponible'" });
       house.status = status;
     }
 
     if (sellerId !== undefined) {
       const seller = await User.findByPk(Number(sellerId));
-      if (!seller) return res.status(400).json({ message: "sellerId must reference an existing user" });
+      if (!seller) return res.status(400).json({ message: "El vendedor debe existir" });
       house.sellerId = Number(sellerId);
     }
 
@@ -124,7 +132,7 @@ router.delete("/:id", requireAuth, async (req, res, next) => {
   try {
     const id = Number(req.params.id);
     const house = await House.findByPk(id);
-    if (!house) return res.status(404).json({ message: "House not found" });
+    if (!house) return res.status(404).json({ message: "Inmueble no encontrado" });
     await house.destroy();
     res.status(204).send();
   } catch (err) {

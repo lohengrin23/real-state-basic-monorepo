@@ -92,13 +92,13 @@ export function UsersPanel() {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
       <Card>
-        <div className="text-sm font-semibold">AddUser</div>
+        <div className="text-sm font-semibold">Agregar usuario</div>
         <p className="mt-1 text-xs text-slate-600">Crea usuarios adicionales (usa /auth/register).</p>
 
         <form className="mt-3 space-y-3" onSubmit={onAdd}>
           {addError ? <Alert>{humanizeError(addError)}</Alert> : null}
           <Field label="Nombre" value={addName} onChange={(e) => setAddName(e.target.value)} />
-          <Field label="Email" type="email" value={addEmail} onChange={(e) => setAddEmail(e.target.value)} />
+          <Field label="Correo" type="email" value={addEmail} onChange={(e) => setAddEmail(e.target.value)} />
           <Field label="Contraseña" type="password" value={addPass} onChange={(e) => setAddPass(e.target.value)} />
           <button disabled={adding} className="w-full rounded-lg bg-slate-900 px-3 py-2 text-sm text-white hover:bg-slate-800 disabled:opacity-60">
             {adding ? "Creando..." : "Agregar"}
@@ -110,11 +110,11 @@ export function UsersPanel() {
         <Card>
           <div className="flex items-center justify-between gap-3">
             <div>
-              <div className="text-sm font-semibold">UserList</div>
+              <div className="text-sm font-semibold">Lista de usuarios</div>
               <div className="text-xs text-slate-600">{users.length} usuarios</div>
             </div>
             <div className="w-full max-w-xs">
-              <Field label="Buscar" value={filter} onChange={(e) => setFilter(e.target.value)} placeholder="nombre o email" />
+              <Field label="Buscar" value={filter} onChange={(e) => setFilter(e.target.value)} placeholder="nombre o correo" />
             </div>
           </div>
 
@@ -143,7 +143,7 @@ export function UsersPanel() {
           <Card>
             <div className="flex items-center justify-between">
               <div>
-                <div className="text-sm font-semibold">EditUser</div>
+                <div className="text-sm font-semibold">Editar usuario</div>
                 <div className="text-xs text-slate-600">Editando ID #{editing.id}</div>
               </div>
               <button onClick={cancelEdit} className="rounded-lg border px-3 py-2 text-sm hover:bg-slate-50">
@@ -159,7 +159,7 @@ export function UsersPanel() {
 
             <form className="mt-3 grid grid-cols-1 md:grid-cols-2 gap-3" onSubmit={onEditSubmit}>
               <Field label="Nombre" value={editName} onChange={(e) => setEditName(e.target.value)} />
-              <Field label="Email" type="email" value={editEmail} onChange={(e) => setEditEmail(e.target.value)} />
+              <Field label="Correo" type="email" value={editEmail} onChange={(e) => setEditEmail(e.target.value)} />
               <Field
                 label="Nueva contraseña (opcional)"
                 type="password"

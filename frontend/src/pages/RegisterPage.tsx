@@ -31,7 +31,7 @@ export function RegisterPage() {
             {error ? <Alert>{humanizeError(error)}</Alert> : null}
 
             <Field label="Nombre" value={name} onChange={(e) => setName(e.target.value)} placeholder="Tu nombre" />
-            <Field label="Email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="tu@email.com" />
+            <Field label="Correo" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="tu@email.com" />
             <Field label="Contraseña (mín 8)" type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="********" />
 
             <button disabled={loading} className="w-full rounded-lg bg-slate-900 px-3 py-2 text-sm text-white hover:bg-slate-800 disabled:opacity-60">

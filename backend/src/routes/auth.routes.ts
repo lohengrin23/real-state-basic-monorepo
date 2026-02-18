@@ -5,20 +5,28 @@ import { User } from "../models";
 import { isValidEmail, requireFields } from "../utils/validation";
 
 const router = Router();
+const fieldLabels: Record<string, string> = {
+  name: "nombre",
+  email: "correo",
+  password: "contrasena"
+};
 
 router.post("/register", async (req, res, next) => {
   try {
     const { name, email, password } = req.body as { name?: string; email?: string; password?: string };
 
     const missing = requireFields(req.body ?? {}, ["name", "email", "password"]);
-    if (missing.length) return res.status(400).json({ message: `Missing fields: ${missing.join(", ")}` });
+    if (missing.length) {
+      const labels = missing.map((f) => fieldLabels[f] ?? f);
+      return res.status(400).json({ message: `Faltan campos: ${labels.join(", ")}` });
+    }
 
-    if (!isValidEmail(email)) return res.status(400).json({ message: "Invalid email format" });
-    if ((password ?? "").length < 8) return res.status(400).json({ message: "Password must be at least 8 characters" });
+    if (!isValidEmail(email)) return res.status(400).json({ message: "Formato de correo invalido" });
+    if ((password ?? "").length < 8) return res.status(400).json({ message: "La contrasena debe tener al menos 8 caracteres" });
 
     const normalizedEmail = String(email).trim().toLowerCase();
     const existing = await User.findOne({ where: { email: normalizedEmail } });
-    if (existing) return res.status(409).json({ message: "Email already exists" });
+    if (existing) return res.status(409).json({ message: "El correo ya existe" });
 
     const hash = await bcrypt.hash(String(password), 10);
 
@@ -40,14 +48,17 @@ router.post("/login", async (req, res, next) => {
     const { email, password } = req.body as { email?: string; password?: string };
 
     const missing = requireFields(req.body ?? {}, ["email", "password"]);
-    if (missing.length) return res.status(400).json({ message: `Missing fields: ${missing.join(", ")}` });
+    if (missing.length) {
+      const labels = missing.map((f) => fieldLabels[f] ?? f);
+      return res.status(400).json({ message: `Faltan campos: ${labels.join(", ")}` });
+    }
 
     const normalizedEmail = String(email).trim().toLowerCase();
     const user = await User.findOne({ where: { email: normalizedEmail } });
-    if (!user) return res.status(401).json({ message: "Invalid credentials" });
+    if (!user) return res.status(401).json({ message: "Credenciales invalidas" });
 
     const ok = await bcrypt.compare(String(password), user.password);
-    if (!ok) return res.status(401).json({ message: "Invalid credentials" });
+    if (!ok) return res.status(401).json({ message: "Credenciales invalidas" });
 
     const token = jwt.sign(
       { sub: user.id, email: user.email, name: user.name },
